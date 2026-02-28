@@ -1,0 +1,8 @@
+use ps.Asm
+
+pub !msg: []Char8 = "Hello, Unix!"
+
+pub main()! -> Int32:
+    Asm.systemCall(1, 1, msg, msg.size)
+
+    0

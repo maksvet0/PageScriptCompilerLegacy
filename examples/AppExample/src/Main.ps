@@ -1,0 +1,25 @@
+use ps.App
+use ps.Terminal
+
+pub main() -> App.EResult:
+    Terminal.clear_style_in_end = true
+
+    !ERR_STYLE = Terminal.DStyle:
+        .foreground = Terminal.EColor.RED
+    !ASK_STYLE = Terminal.DStyle:
+        .foreground = Terminal.EColor.YELLOW
+    !USR_STYLE = Terminal.DStyle:
+        .foreground = Terminal.EColor.CYAN
+
+    Terminal.println("Enter number:" < ASK_STYLE)
+
+    !NUM: Double64 = Terminal.inputln(">> " < USR_STYLE)
+    ??:
+        Terminal.println("Incorrect number!" < ERR_STYLE)
+        ret App.EResult.INCORRECT_USER_DATA(NUM)
+
+    Terminal.println("Your number in cube: {cube(NUM)}" < ASK_STYLE)
+    App.EResult.OK
+
+pub cube<T: Number>(num: T) -> T:
+    num ^ 3

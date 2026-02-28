@@ -1,0 +1,16 @@
+~/ = show Terminal.info
+<встроенная fw-страничка с Terminal.info>
+~/ = Terminal.print("Hello, World!\n")
+Hello, World!
+
+~/ = Files.directory += "downloads"
+~/downloads = $file = Files.File("PowerConLogo.svg")
+~/downloads = file.write(Network.download("https://img.pw.cn/logo.svg"))
+~/downloads = show file.read()
+<картинка слева, а справа svg красиво форматированный код>
+~/downloads = del file # эта команда закрывает файл как ресурс, а не удаляет его, для того чтоб удалить - file.remove()
+~/downloads = Files.directory = Files.home_dir
+~/downloads = Planner.powerOff(time = 0)
+Пока, svet!
+[ИНФО] ...
+[ИНФО] ВЫКЛЮЧЕНИЕ!

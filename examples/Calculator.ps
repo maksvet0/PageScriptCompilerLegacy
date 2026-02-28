@@ -1,0 +1,50 @@
+use ps.App
+use ps.Terminal
+use ps.Math
+
+pub main() -> App.EResult:
+    Terminal.println("Type expression here:")
+    !src = Terminal.input()
+    Terminal.println(toTokens())
+
+    App.EResult.OK
+
+prv enm DToken:
+    DIGIT = Int32,
+    PLUS,
+    MINUS,
+    MULTIPLY,
+    DIVIDE,
+    RADICAL,
+    POWER
+
+pub dat ADAstNode: skip
+pub dat DDigitNode ext ADAstNode:
+    $value: Int32
+pub dat DPlusNode, DMinusNode, DMultiplyNode, DDivideNode, DRadicalNode, DPowerNode
+  = ADAstNode:
+    $one: ADAstNode
+    $two: ADAstNode
+
+prv toTokens(from: []Char8) -> Array<DToken>:
+    $result: Array<DToken> = ()
+    $buffer: []Char8 = ()
+    >> !chr in from:
+        ? chr.is_digit:
+            buffer += chr
+
+        ?? !buffer.is_empty:
+            result += DToken.DIGIT(buffer)
+            buffer.clear()
+
+        ?? result += ? chr:
+            '-' => DToken.MINUS,
+            '+' => DToken.PLUS,
+            '*' => DToken.MULTIPLY,
+            ':' => DToken.DIVIDE,
+            '√' => DToken.RADICAL,
+            '^' => DToken.POWER
+
+    result
+
+prv toAst()

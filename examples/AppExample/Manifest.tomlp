@@ -1,0 +1,15 @@
+[project]
+name = "Example"
+cluster = "ps"
+version = v0.0.1
+type = "APP"
+
+[reqs]
+permissions = [
+    "camera.front.photo"
+] # warn: permissions in native works only in PowerCon and Android
+
+[deps]
+mirrors = [/]
+    official = "https://fbuild.lang.ps/api/"
+official:ps.Terminal = { version = v0.0.1..v3.0.0, features = ["print"] }
